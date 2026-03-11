@@ -1,0 +1,35 @@
+# Private conversation files
+memory/
+.guardian/
+.backup_*
+.emergency_*
+
+# Personal configuration (keep examples only)
+AGENTS.md
+IDENTITY.md
+USER.md
+SOUL.md
+
+# Keep these markdown files
+!README.md
+!SKILL.md
+!VERSION-ISOLATION.md
+
+# Workspace specific
+workspace/
+config/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test files
+test/
+*.test

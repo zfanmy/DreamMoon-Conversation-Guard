@@ -1,0 +1,53 @@
+# Example AGENTS.md Configuration
+# 
+# Copy relevant parts to your actual AGENTS.md
+
+## 🛡️ Conversation Guardian - Automatic Recording
+
+After each response to the user, automatically record the conversation:
+
+```bash
+source ~/.openclaw/workspace/scripts/conversation-guard.sh
+
+# Determine importance (1-10)
+importance=5
+tags="casual"
+
+# Increase importance for emotional content
+if [[ "$USER_MESSAGE" =~ (worried|happy|sad|angry|important|remember) ]]; then
+    importance=9
+    tags="emotional"
+fi
+
+# Increase for technical discussions
+if [[ "$USER_MESSAGE" =~ (design|architecture|implement|decide) ]]; then
+    importance=$((importance + 2))
+    tags="$tags,technical"
+fi
+
+# Mark NEW SESSION events immediately
+if guardian_detect_reset; then
+    record_interaction "[System] Session recovered" "Continuing our conversation..." 10 "system,recovery"
+fi
+
+# Record the interaction
+record_interaction "$USER_MESSAGE" "$ASSISTANT_RESPONSE" $importance "$tags"
+```
+
+### Personal Keywords (Customize these!)
+
+Add your own keywords that indicate importance:
+
+```bash
+# Your assistant's name
+if [[ "$msg" =~ (your_assistant_name) ]]; then
+    importance=8
+    tags="personal"
+fi
+
+# Shared memories
+if [[ "$msg" =~ (shared_joke|inside_reference) ]]; then
+    importance=9
+    tags="memory,shared"
+fi
+```
